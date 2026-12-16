@@ -28,6 +28,9 @@ export type Producto = {
   // Piezas del mismo modelo en otro color: comparten `modelo` y cada una dice su `color`.
   modelo?: string;
   color?: string;
+  // Piezas que no pasan por el admin (mobiliario de ikpali studio, sobre pedido):
+  // precio fijo con IVA, sin SKU ni existencias.
+  precioFijo?: number;
   src: string;
   srcGrande: string;
 };
@@ -90,6 +93,8 @@ const LISTA: Omit<Producto, "src" | "srcGrande" | "modelo" | "color">[] = [
   { id: "hebilla-carey-oscuro", nombre: "Hebilla carey oscuro", marca: "Kmy", categoria: "Accesorios", variantes: [{ sku: "KM-019" }], tam: 0.75, fondo: 0.835 },
   { id: "botella-terracota", nombre: "Botella terracota", marca: "Casa 8", categoria: "Mesa", variantes: [{ sku: "CO-003" }], tam: 1.05, fondo: 0.975 },
   { id: "portalibros-kuini", nombre: "Portalibros Kuini", marca: "Paralelo Mexicano", categoria: "Decoración y organización", variantes: [{ sku: "PM-004" }], tam: 0.95, fondo: 0.927 },
+  { id: "paso-largo", nombre: "Sofá Paso largo", marca: "ikpali studio", categoria: "Mobiliario", variantes: [], precioFijo: 103240, tam: 1.15, fondo: 0.755 },
+  { id: "pecho-de-arena", nombre: "Sillón Pecho de arena", marca: "ikpali studio", categoria: "Mobiliario", variantes: [], precioFijo: 37120, tam: 1.0, fondo: 0.93 },
   { id: "lampara-pa-roja", nombre: "Lámpara Pa roja", marca: "buRRo", categoria: "Iluminación", variantes: [{ sku: "BR-003" }], tam: 1.0, fondo: 0.863 },
   { id: "vaso-azul-nube", nombre: "Vaso azul nube", marca: "Mot", categoria: "Mesa", variantes: [{ sku: "MT-003" }], tam: 0.8, fondo: 0.901 },
   { id: "hebilla-vino-con-herraduras", nombre: "Hebilla vino con herraduras", marca: "Kmy", categoria: "Accesorios", variantes: [{ sku: "KM-020" }], tam: 0.75, fondo: 0.832 },
@@ -254,7 +259,7 @@ export const RESPALDO: Inventario = {
 export function estadoDe(p: Producto, inv: Inventario, sku?: string) {
   const vs = sku ? p.variantes.filter((v) => v.sku === sku) : p.variantes;
   const filas = vs.map((v) => inv[v.sku]).filter(Boolean);
-  if (!filas.length) return { precio: null, disponible: null as number | null, estado: "disponible" as EstadoInv };
+  if (!filas.length) return { precio: p.precioFijo ?? null, disponible: null as number | null, estado: "disponible" as EstadoInv };
   const disponible = filas.reduce((s, f) => s + f.disponible, 0);
   const precios = filas.map((f) => f.precio).filter((x): x is number => x !== null);
   const estado: EstadoInv = disponible <= 0 ? "agotado" : filas.some((f) => f.estado === "bajo") && filas.every((f) => f.estado !== "disponible") ? "bajo" : "disponible";
