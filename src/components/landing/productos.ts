@@ -112,6 +112,13 @@ const LISTA: Omit<Producto, "src" | "srcGrande" | "modelo" | "color">[] = [
   { id: "aceite-aromatico-brisa-cidre", nombre: "Aceite aromático Brisa Cidre", marca: "Laguna Cyprien", categoria: "Velas y aromas", variantes: [{ sku: "LC-008" }], tam: 0.6, fondo: 0.97 },
   { id: "perfume-textil-fica-folia-473", nombre: "Perfume textil Fica folia 473 ml", marca: "Laguna Cyprien", categoria: "Velas y aromas", variantes: [{ sku: "LC-005" }], tam: 1.0, fondo: 0.97 },
   { id: "crema-hidratante-album-botanico", nombre: "Crema hidratante Álbum botánico", marca: "Laguna Cyprien", categoria: "Baño y cuidado personal", variantes: [{ sku: "LC-007" }], tam: 0.7, fondo: 0.97 },
+  { id: "cinturon-morado", nombre: "Cinturón morado", marca: "Kmy", categoria: "Accesorios", variantes: [{ sku: "KM-003", talla: "XS" }, { sku: "KM-002", talla: "S" }], tam: 0.85, fondo: 0.875 },
+  { id: "cinturon-morado-azul", nombre: "Cinturón morado/azul", marca: "Kmy", categoria: "Accesorios", variantes: [{ sku: "KM-004", talla: "L" }], tam: 0.85, fondo: 0.875 },
+  { id: "cinturon-verde-azul", nombre: "Cinturón verde/azul", marca: "Kmy", categoria: "Accesorios", variantes: [{ sku: "KM-006", talla: "S" }], tam: 0.85, fondo: 0.875 },
+  { id: "cinturon-verde-morado", nombre: "Cinturón verde/morado", marca: "Kmy", categoria: "Accesorios", variantes: [{ sku: "KM-005", talla: "S" }], tam: 0.85, fondo: 0.875 },
+  { id: "cinturon-pelo-verde-olivo", nombre: "Cinturón pelo verde olivo", marca: "Kmy", categoria: "Accesorios", variantes: [{ sku: "KM-007", talla: "S" }], tam: 0.85, fondo: 0.875 },
+  { id: "cinturon-cafe-rudo", nombre: "Cinturón café rudo", marca: "Kmy", categoria: "Accesorios", variantes: [{ sku: "KM-001", talla: "S" }], tam: 0.85, fondo: 0.875 },
+  { id: "cinturon-negro", nombre: "Cinturón negro", marca: "Kmy", categoria: "Accesorios", variantes: [{ sku: "KM-008", talla: "S" }], tam: 0.85, fondo: 0.875 },
   { id: "lampara-pa-roja", nombre: "Lámpara Pa roja", marca: "buRRo", categoria: "Iluminación", variantes: [{ sku: "BR-003" }], tam: 1.0, fondo: 0.863 },
   { id: "vaso-azul-nube", nombre: "Vaso azul nube", marca: "Mot", categoria: "Mesa", variantes: [{ sku: "MT-003" }], tam: 0.8, fondo: 0.901 },
   { id: "hebilla-vino-con-herraduras", nombre: "Hebilla vino con herraduras", marca: "Kmy", categoria: "Accesorios", variantes: [{ sku: "KM-020" }], tam: 0.75, fondo: 0.832 },
@@ -174,6 +181,7 @@ const MODELOS: [string, string][] = [
   ["buRRo", "Lámpara Pa"],
   ["Estella Williams", "Zitlala Tiger Pendant mini"],
   ["Estella Williams", "Zitlala Tiger Pendant"],
+  ["Kmy", "Cinturón"],
 ];
 
 export const PRODUCTOS: Producto[] = LISTA.map((p) => {
