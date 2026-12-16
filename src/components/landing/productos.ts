@@ -95,6 +95,16 @@ const LISTA: Omit<Producto, "src" | "srcGrande" | "modelo" | "color">[] = [
   { id: "portalibros-kuini", nombre: "Portalibros Kuini", marca: "Paralelo Mexicano", categoria: "Decoración y organización", variantes: [{ sku: "PM-004" }], tam: 0.95, fondo: 0.927 },
   { id: "paso-largo", nombre: "Sofá Paso largo", marca: "ikpali studio", categoria: "Mobiliario", variantes: [], precioFijo: 103240, tam: 1.15, fondo: 0.755 },
   { id: "pecho-de-arena", nombre: "Sillón Pecho de arena", marca: "ikpali studio", categoria: "Mobiliario", variantes: [], precioFijo: 37120, tam: 1.0, fondo: 0.93 },
+  { id: "obsidiana-001", nombre: "Revista Obsidiana 001 · Felipe Luna", marca: "Obsidiana", categoria: "Libros y revistas", variantes: [{ sku: "OB-001" }], tam: 0.8, fondo: 0.93 },
+  { id: "obsidiana-002", nombre: "Revista Obsidiana 002 · Armando Salas", marca: "Obsidiana", categoria: "Libros y revistas", variantes: [{ sku: "OB-002" }], tam: 0.8, fondo: 0.93 },
+  { id: "obsidiana-003", nombre: "Revista Obsidiana 003 · Antonia Valentina", marca: "Obsidiana", categoria: "Libros y revistas", variantes: [{ sku: "OB-003" }], tam: 0.8, fondo: 0.93 },
+  { id: "obsidiana-004", nombre: "Revista Obsidiana 004 · Colette Urbajtel", marca: "Obsidiana", categoria: "Libros y revistas", variantes: [{ sku: "OB-004" }], tam: 0.8, fondo: 0.93 },
+  { id: "obsidiana-005", nombre: "Revista Obsidiana 005 · Alexis Landín", marca: "Obsidiana", categoria: "Libros y revistas", variantes: [{ sku: "OB-005" }], tam: 0.8, fondo: 0.93 },
+  { id: "obsidiana-006", nombre: "Revista Obsidiana 006 · B. Traven", marca: "Obsidiana", categoria: "Libros y revistas", variantes: [{ sku: "OB-006" }], tam: 0.8, fondo: 0.93 },
+  { id: "cocina-de-oaxaca", nombre: "Cocina de Oaxaca", marca: "Novo Editorial", categoria: "Libros y revistas", variantes: [{ sku: "NE-004" }], tam: 0.9, fondo: 0.832 },
+  { id: "estado-de-hongos", nombre: "Estado de hongos", marca: "Novo Editorial", categoria: "Libros y revistas", variantes: [{ sku: "NE-003" }], tam: 0.9, fondo: 0.95 },
+  { id: "la-republica-democratica-del-cerdo", nombre: "La República Democrática del Cerdo", marca: "Novo Editorial", categoria: "Libros y revistas", variantes: [{ sku: "NE-001" }], tam: 0.9, fondo: 0.879 },
+  { id: "que-viva-el-pulque", nombre: "¡Que viva el pulque!", marca: "Novo Editorial", categoria: "Libros y revistas", variantes: [{ sku: "NE-002" }], tam: 0.9, fondo: 0.95 },
   { id: "lampara-pa-roja", nombre: "Lámpara Pa roja", marca: "buRRo", categoria: "Iluminación", variantes: [{ sku: "BR-003" }], tam: 1.0, fondo: 0.863 },
   { id: "vaso-azul-nube", nombre: "Vaso azul nube", marca: "Mot", categoria: "Mesa", variantes: [{ sku: "MT-003" }], tam: 0.8, fondo: 0.901 },
   { id: "hebilla-vino-con-herraduras", nombre: "Hebilla vino con herraduras", marca: "Kmy", categoria: "Accesorios", variantes: [{ sku: "KM-020" }], tam: 0.75, fondo: 0.832 },
@@ -134,6 +144,7 @@ export const CATEGORIAS = [
   "Baño y cuidado personal",
   "Joyería",
   "Accesorios",
+  "Libros y revistas",
 ];
 
 // Modelos que vienen en varios colores: [marca, nombre del modelo]. El color es
